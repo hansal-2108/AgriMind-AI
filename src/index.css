@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #14532D;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E6F4EA;
+  --color-on-primary-container: #14532D;
+  --color-secondary: #22C55E;
+  --color-on-secondary: #002109;
+  --color-secondary-container: #DCFCE7;
+  --color-on-secondary-container: #14532D;
+  --color-accent: #F59E0B;
+  --color-on-accent: #2A1700;
+  --color-accent-container: #FEF3C7;
+  --color-on-accent-container: #472A00;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #D97706;
+  --color-on-warning: #2A2A2A;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #472A00;
+  --color-background: #F8FAF7;
+  --color-on-background: #1F2937;
+  --color-surface: #F8FAF7;
+  --color-on-surface: #1F2937;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F1F6EF;
+  --color-surface-container: #EAF3E8;
+  --color-surface-container-high: #DCE5DA;
+  --color-surface-variant: #DCE5DA;
+  --color-on-surface-variant: #404941;
+  --color-outline: #717970;
+  --color-outline-variant: #C0C9BE;
+
+  --font-display: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

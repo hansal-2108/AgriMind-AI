@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard — AgriMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="db7d574b14587002===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4EA',
+        'on-primary-container': '#14532D',
+        'secondary': '#22C55E',
+        'on-secondary': '#002109',
+        'secondary-container': '#DCFCE7',
+        'on-secondary-container': '#14532D',
+        'accent': '#F59E0B',
+        'on-accent': '#2A1700',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#472A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAF7',
+        'on-background': '#1F2937',
+        'surface': '#F8FAF7',
+        'on-surface': '#1F2937',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F6EF',
+        'surface-container': '#EAF3E8',
+        'surface-container-high': '#DCE5DA',
+        'surface-variant': '#DCE5DA',
+        'on-surface-variant': '#404941',
+        'outline': '#717970',
+        'outline-variant': '#C0C9BE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-surface/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-[260px] min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 lg:static shrink-0">
+      <div class="flex flex-col">
+        <!-- Brand Logo -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-outline-variant/50">
+          <a href="../dashboard/FarmerDashboard.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">eco</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-primary leading-tight">AgriMind AI</span>
+              <span class="font-label text-label-sm text-on-surface-variant">AI for Bharat</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="../dashboard/FarmerDashboard.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../my-farm/MyFarm.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">agriculture</span>
+            <span>My Farm</span>
+          </a>
+          <a href="../crop-advisor/SmartCropAdvisor.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">psychology</span>
+            <span>Crop Advisor</span>
+          </a>
+          <a href="../crop-health/CropHealthScreening.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">document_scanner</span>
+            <span>Crop Health</span>
+          </a>
+          <a href="../irrigation-planner/IrrigationPlanner.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">water_drop</span>
+            <span>Irrigation Planner</span>
+          </a>
+          <a href="../farm-finance/FarmFinancialAnalytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+            <span>Farm Finance</span>
+          </a>
+          <a href="../market-intelligence/MarketIntelligence.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span>Market Intelligence</span>
+          </a>
+          <a href="../ai-farm-manager/AiFarmManager.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+            <span>AI Farm Manager</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-outline-variant/50">
+        <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant/50 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-primary">Prototype Mode</span>
+            <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Demo</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Illustrative Gujarat farm data for hackathon demonstration.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant/60 px-4 lg:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+
+          <!-- Search Bar -->
+          <div class="relative flex-1 max-w-md hidden sm:block">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search crops, advisories, or mandis" placeholder="Search crops, advisories, or mandis..." class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Current Farm / Location Indicator -->
+          <div class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-md">Anand, Gujarat</span>
+          </div>
+
+          <!-- Language Selector -->
+          <label class="sr-only" for="lang-select">Language</label>
+          <select id="lang-select" aria-label="Select language" class="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="en" selected>English</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <!-- Notification Button -->
+          <button type="button" aria-label="View 3 farm notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" aria-hidden="true">3</span>
+          </button>
+
+          <!-- Farmer Profile Avatar -->
+          <a href="../settings/Settings.html" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded hover:bg-surface-container-low transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDM6YMGLzU1T-7Rsmd6dPiPXOAcGTyhri-ekE_On2oIfdNr1nk0L1LdE6ltEtcyC368aJKWYZ0ZtdpHUlBKb0trPr-zkrGcSDuhRAALhxQ9GMhaSnv_giNd45z1fy7h886CPorJoUVA1R1WmGzLpYb7GzLhfJLQ31Se4iHGOSsKukGwPvoufZCAhYa86-PumLqQPBWP1iYGFaYy4tPYW6y0d_7nQpTDRIyti4-_QIqIVYfv77DSWnjA" alt="Rameshbhai Patel" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="b9ccacf547d6f015===../../images/farmer_avatar.jpg">
+            <div class="hidden xl:flex flex-col text-left">
+              <span class="font-title text-title-sm text-on-surface leading-tight">Rameshbhai Patel</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Patel Agro Farm</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Welcome & Location Header -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="font-headline text-headline-lg text-on-surface">Good morning, Farmer!</h1>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">Demo Data</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Patel Agro Farm • Anand, Gujarat, India • Kharif Season Overview</p>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="../crop-advisor/SmartCropAdvisor.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary/90 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg">Crop Advisor</span>
+            </a>
+            <a href="../crop-health/CropHealthScreening.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+              <span data-design-text-token="label-lg">Disease Detection</span>
+            </a>
+            <a href="../irrigation-planner/IrrigationPlanner.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">water_drop</span>
+              <span data-design-text-token="label-lg">Irrigation Planner</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Primary KPI Grid (6 Key Metrics from Prompt) -->
+        <section aria-label="Farm key metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+          <!-- Total Farm Area -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">Total Farm Area</span>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6.5 Acres</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]">landscape</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Black alluvial soil • pH 7.1 • Drip irrigated</p>
+          </article>
+
+          <!-- Current Crop -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">Current Crop</span>
+                <p class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Bt Cotton</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]">grass</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Flowering stage • Day 68 of 150-day cycle</p>
+          </article>
+
+          <!-- Crop Health Indicator -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">Crop Health Indicator</span>
+                <div class="flex items-center gap-2">
+                  <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">88 / 100</p>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Good</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]">verified</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Based on last 3 leaf image screenings</p>
+          </article>
+
+          <!-- Estimated Water Requirement -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">Est. Water Requirement</span>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4.2 mm / day</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]">water_drop</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estimate: ~27,300 L/day for 6.5 acres</p>
+          </article>
+
+          <!-- Estimated Cultivation Cost -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">Est. Cultivation Cost</span>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹1,18,500</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent-container text-on-accent-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Illustrative budget across seeds, labour &amp; inputs</p>
+          </article>
+
+          <!-- Expected Yield -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-md p-5 shadow-sm flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface-variant" data-design-text-token="title-sm">Expected Yield (Est.)</span>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">52.0 Quintals</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]">trending_up</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">~8.0 Quintals/acre • Subject to weather</p>
+          </article>
+        </section>
+
+        <!-- Charts & Weather Row -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Crop Health Overview Chart (2 columns) -->
+          <article class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/60 rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-title-lg text-on-surface">Crop Health Overview (6-Week Trend)</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Illustrative health score based on leaf screening &amp; growth stage milestones</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+6% vs last month</span>
+            </div>
+
+            <!-- Crisp Inline SVG Line/Area Chart -->
+            <div class="w-full pt-2">
+              <svg viewBox="0 0 640 210" class="w-full h-52 overflow-visible" role="img" aria-label="6-week crop health trend chart showing scores from 78 to 88">
+                <defs>
+                  <linearGradient id="healthFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22C55E" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#22C55E" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Horizontal Grid Lines -->
+                <line x1="40" y1="20" x2="620" y2="20" stroke="#DCE5DA" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="65" x2="620" y2="65" stroke="#DCE5DA" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="110" x2="620" y2="110" stroke="#DCE5DA" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="155" x2="620" y2="155" stroke="#C0C9BE"></line>
+                <!-- Y-axis Labels -->
+                <text x="30" y="24" text-anchor="end" class="fill-on-surface-variant text-[11px] font-mono">100</text>
+                <text x="30" y="69" text-anchor="end" class="fill-on-surface-variant text-[11px] font-mono">85</text>
+                <text x="30" y="114" text-anchor="end" class="fill-on-surface-variant text-[11px] font-mono">70</text>
+                <text x="30" y="159" text-anchor="end" class="fill-on-surface-variant text-[11px] font-mono">55</text>
+                <!-- Area -->
+                <path d="M 60 86 L 172 78 L 284 82 L 396 68 L 508 60 L 600 56 L 600 155 L 60 155 Z" fill="url(#healthFill)"></path>
+                <!-- Line -->
+                <path d="M 60 86 L 172 78 L 284 82 L 396 68 L 508 60 L 600 56" fill="none" stroke="#14532D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <!-- Data Points -->
+                <circle cx="60" cy="86" r="5" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5"></circle>
+                <circle cx="172" cy="78" r="5" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5"></circle>
+                <circle cx="284" cy="82" r="5" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5"></circle>
+                <circle cx="396" cy="68" r="5" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5"></circle>
+                <circle cx="508" cy="60" r="5" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5"></circle>
+                <circle cx="600" cy="56" r="6" fill="#22C55E" stroke="#14532D" stroke-width="2.5"></circle>
+                <!-- X-axis Labels -->
+                <text x="60" y="180" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body">Wk 1 (78)</text>
+                <text x="172" y="180" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body">Wk 2 (81)</text>
+                <text x="284" y="180" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body">Wk 3 (80)</text>
+                <text x="396" y="180" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body">Wk 4 (84)</text>
+                <text x="508" y="180" text-anchor="middle" class="fill-on-surface-variant text-[12px] font-body">Wk 5 (87)</text>
+                <text x="600" y="180" text-anchor="middle" class="fill-primary font-semibold text-[12px] font-body">Now (88)</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Weekly Weather Forecast -->
+          <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-title-lg text-on-surface">Weekly Weather</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Anand, Gujarat (Open-Meteo Demo)</p>
+              </div>
+              <span class="material-symbols-outlined text-[24px] text-accent">partly_cloudy_day</span>
+            </div>
+
+            <div class="flex flex-col divide-y divide-outline-variant/40">
+              <div class="py-2.5 flex items-center justify-between gap-2">
+                <span class="font-title text-title-sm text-on-surface w-14">Today</span>
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-accent">wb_sunny</span> Sunny</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums">32° / 22°C</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-2">
+                <span class="font-title text-title-sm text-on-surface w-14">Sun</span>
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-accent">partly_cloudy_day</span> Partly Cloudy</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums">31° / 21°C</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-2">
+                <span class="font-title text-title-sm text-on-surface w-14">Mon</span>
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary">rainy</span> Light Rain (8mm)</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums">28° / 20°C</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-2">
+                <span class="font-title text-title-sm text-on-surface w-14">Tue</span>
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary">rainy</span> Showers (14mm)</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums">27° / 20°C</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-2">
+                <span class="font-title text-title-sm text-on-surface w-14">Wed</span>
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-accent">wb_sunny</span> Clear</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums">30° / 21°C</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Row: AI Recommendations, Alerts & Farm Activity Timeline -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Recent AI Recommendations -->
+          <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-lg text-on-surface">Recent AI Recommendations</h2>
+              <a href="../ai-farm-manager/AiFarmManager.html" class="font-label text-label-md text-primary hover:underline">Ask AI</a>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="p-3.5 rounded bg-surface-container-low border border-outline-variant/40 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-sm text-primary">Skip Monday Irrigation</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">Estimate</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">22 mm rainfall expected Mon–Tue; pause drip cycle to save ~54,000 L.</p>
+              </div>
+              <div class="p-3.5 rounded bg-surface-container-low border border-outline-variant/40 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-sm text-primary">Rabi Crop Planning</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">92% Match</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Wheat (Lok-1) or Chickpea fits your current residual nitrogen levels.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Alerts and Notifications -->
+          <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-on-surface">Alerts &amp; Notifications</h2>
+            <div class="flex flex-col gap-3">
+              <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-3 p-3.5 rounded-md bg-warning-container border border-accent/40 text-on-warning-container">
+                <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm" data-design-text-token="title-sm">Leaf Spot Watch</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Humid weather early next week increases fungal risk. Screen lower leaves.</span>
+                </div>
+              </div>
+              <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-3 p-3.5 rounded-md bg-primary-container border border-outline-variant text-on-primary-container">
+                <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">storefront</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm" data-design-text-token="title-sm">Rajkot Mandi Price Update (Demo)</span>
+                  <span class="font-body text-body-sm" data-design-text-token="body-sm">Sample Cotton price up +₹140/quintal compared to last week.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Farm Activity Timeline -->
+          <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-on-surface">Farm Activity Timeline</h2>
+            <ol class="flex flex-col gap-4 border-l-2 border-outline-variant/60 pl-4 ml-2">
+              <li class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-primary">Today, 07:30 AM</span>
+                <span class="font-title text-title-sm text-on-surface">Morning Drip Irrigation Completed</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Plot A &amp; B • 45 minutes logged manually</span>
+              </li>
+              <li class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Yesterday</span>
+                <span class="font-title text-title-sm text-on-surface">AI Leaf Screening Uploaded</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Healthy Cotton Leaf (94% confidence estimate)</span>
+              </li>
+              <li class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-variant">3 days ago</span>
+                <span class="font-title text-title-sm text-on-surface">NPK Soil Test Updated</span>
+                <span class="font-body text-body-sm text-on-surface-variant">N: 82, P: 44, K: 52 kg/ha saved to My Farm</span>
+              </li>
+            </ol>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+    })();
+  </script>
+
+
+</body></html>

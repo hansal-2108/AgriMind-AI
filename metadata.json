@@ -1,0 +1,6 @@
+{
+  "name": "AgriMind AI",
+  "description": "Smart farm operations, crop advisory, leaf disease screening, irrigation planning, financial analytics, and mandi market intelligence for Indian farmers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
